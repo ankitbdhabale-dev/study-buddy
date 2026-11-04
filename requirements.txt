@@ -1,0 +1,11 @@
+# Web UI for uploading files and chatting
+streamlit>=1.35.0
+
+# PDF text extraction
+pypdf>=4.2.0
+
+# AI / LLM SDK (Google Gemini)
+google-genai>=0.1.0
+
+# Environment variables management for API keys
+python-dotenv>=1.0.1
