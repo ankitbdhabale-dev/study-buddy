@@ -35,3 +35,8 @@ ENV/
 .DS_Store
 .idea/
 .vscode/
+
+# Node.js / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/

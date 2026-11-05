@@ -9,3 +9,8 @@ google-genai>=0.1.0
 
 # Environment variables management for API keys
 python-dotenv>=1.0.1
+
+# Backend API framework & server
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
