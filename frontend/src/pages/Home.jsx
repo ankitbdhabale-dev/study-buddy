@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import FadeIn from '../components/FadeIn';
 
 export default function Home() {
   const containerVariants = {
@@ -214,14 +215,14 @@ export default function Home() {
 
       {/* Feature Highlights Grid */}
       <section className="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
             Engineered for Academic Excellence
           </h2>
           <p className="text-3xl sm:text-4xl font-extrabold text-white">
             Everything you need to master your reading list
           </p>
-        </div>
+        </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feat, idx) => {
@@ -254,36 +255,35 @@ export default function Home() {
 
       {/* 3-Step Process */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="text-center max-w-xl mx-auto mb-16 space-y-3">
+        <FadeIn className="text-center max-w-xl mx-auto mb-16 space-y-3">
           <h2 className="text-xs font-bold uppercase tracking-wider text-purple-400">
             Simple 3-Step Workflow
           </h2>
           <p className="text-3xl font-extrabold text-white">
             From PDF to clarity in seconds
           </p>
-        </div>
+        </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {steps.map((st, idx) => {
             const Icon = st.icon;
             return (
-              <div
-                key={st.step}
-                className="relative rounded-2xl glass-panel p-8 border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-3xl font-black text-slate-600/60 font-mono">
-                      {st.step}
-                    </span>
-                    <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
-                      <Icon className="w-5 h-5" />
+              <FadeIn key={st.step} delay={idx * 0.12}>
+                <div className="relative rounded-2xl glass-panel p-8 border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between h-full">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-3xl font-black text-slate-600/60 font-mono">
+                        {st.step}
+                      </span>
+                      <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+                        <Icon className="w-5 h-5" />
+                      </div>
                     </div>
+                    <h3 className="text-xl font-bold text-white">{st.title}</h3>
+                    <p className="text-sm text-slate-400 leading-relaxed">{st.desc}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-white">{st.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{st.desc}</p>
                 </div>
-              </div>
+              </FadeIn>
             );
           })}
         </div>
@@ -291,26 +291,28 @@ export default function Home() {
 
       {/* Bottom CTA Banner */}
       <section className="max-w-5xl mx-auto px-6 pt-10">
-        <div className="relative rounded-3xl p-8 sm:p-12 overflow-hidden bg-gradient-to-r from-indigo-900/60 via-purple-900/60 to-slate-900/80 border border-indigo-500/30 text-center shadow-2xl shadow-indigo-950/80">
-          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Ready to accelerate your learning?
-            </h2>
-            <p className="text-slate-300 text-base leading-relaxed">
-              Upload your syllabus, readings, or past exams and let Study Buddy guide you through every concept.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/chat"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-base font-bold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-600 shadow-xl shadow-purple-500/30 hover:scale-105 transition-all duration-300"
-              >
-                <Sparkles className="w-5 h-5 text-yellow-300" />
-                <span>Open Chat Workspace</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
+        <FadeIn y={16}>
+          <div className="relative rounded-3xl p-8 sm:p-12 overflow-hidden bg-gradient-to-r from-indigo-900/60 via-purple-900/60 to-slate-900/80 border border-indigo-500/30 text-center shadow-2xl shadow-indigo-950/80">
+            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Ready to accelerate your learning?
+              </h2>
+              <p className="text-slate-300 text-base leading-relaxed">
+                Upload your syllabus, readings, or past exams and let Study Buddy guide you through every concept.
+              </p>
+              <div className="pt-2">
+                <Link
+                  to="/chat"
+                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-base font-bold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-600 shadow-xl shadow-purple-500/30 hover:scale-105 transition-all duration-300"
+                >
+                  <Sparkles className="w-5 h-5 text-yellow-300" />
+                  <span>Open Chat Workspace</span>
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </div>
   );

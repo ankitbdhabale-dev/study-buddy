@@ -1,7 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  UploadCloud,
-  FileText,
   Send,
   Trash2,
   Sparkles,
@@ -9,14 +7,12 @@ import {
   User,
   AlertCircle,
   CheckCircle2,
-  RefreshCw,
   Loader2,
   Cpu,
-  Layers,
   ArrowRight,
-  HelpCircle,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import DropZone from '../components/DropZone';
 
 const BACKEND_URL = 'http://localhost:8000';
 
@@ -35,7 +31,7 @@ export default function Chat() {
   const [wordCount, setWordCount] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
-  const [dragActive, setDragActive] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
 
   // Chat state
   const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash-lite');
@@ -56,27 +52,9 @@ export default function Chat() {
     scrollToBottom();
   }, [messages, isStreaming]);
 
-  // Handle Drag & Drop
-  const handleDrag = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.type === 'dragenter' || e.type === 'dragover') {
-      setDragActive(true);
-    } else if (e.type === 'dragleave') {
-      setDragActive(false);
-    }
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragActive(false);
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      handleFileUpload(e.dataTransfer.files[0]);
-    }
-  };
 
   // Upload PDF to backend POST /upload
+  // Simulates progress during the network round-trip so the UI feels responsive
   const handleFileUpload = async (file) => {
     if (!file) return;
 
@@ -87,7 +65,16 @@ export default function Chat() {
 
     setUploadError('');
     setIsUploading(true);
+    setUploadProgress(0);
     setPdfFile(file);
+
+    // Fake progress ticker – increments quickly then slows near 90% to feel natural
+    let prog = 0;
+    const ticker = setInterval(() => {
+      prog += prog < 60 ? Math.random() * 12 : prog < 85 ? Math.random() * 4 : 0.5;
+      if (prog >= 90) prog = 90;
+      setUploadProgress(Math.round(prog));
+    }, 180);
 
     const formData = new FormData();
     formData.append('file', file);
@@ -97,6 +84,9 @@ export default function Chat() {
         method: 'POST',
         body: formData,
       });
+
+      clearInterval(ticker);
+      setUploadProgress(100);
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
@@ -114,6 +104,8 @@ export default function Chat() {
         setUploadError('');
       }
     } catch (err) {
+      clearInterval(ticker);
+      setUploadProgress(0);
       console.error('Upload Error:', err);
       setUploadError(
         err.message.includes('Failed to fetch')
@@ -263,93 +255,24 @@ export default function Chat() {
 
       {/* Header bar: Document upload & Model selector */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* PDF Upload / Loaded Box */}
+        {/* PDF Upload / Loaded Box via DropZone */}
         <div className="lg:col-span-2">
-          {!pdfText ? (
-            <div
-              onDragEnter={handleDrag}
-              onDragLeave={handleDrag}
-              onDragOver={handleDrag}
-              onDrop={handleDrop}
-              onClick={() => fileInputRef.current?.click()}
-              className={`relative rounded-2xl border-2 border-dashed transition-all duration-300 p-6 flex flex-col items-center justify-center text-center cursor-pointer ${
-                dragActive
-                  ? 'border-indigo-400 bg-indigo-500/10 scale-[1.01]'
-                  : 'border-indigo-500/30 hover:border-indigo-400/60 bg-slate-900/60'
-              }`}
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf,application/pdf"
-                className="hidden"
-                onChange={(e) => {
-                  if (e.target.files && e.target.files[0]) {
-                    handleFileUpload(e.target.files[0]);
-                  }
-                }}
-              />
-
-              {isUploading ? (
-                <div className="flex flex-col items-center gap-3 py-4">
-                  <Loader2 className="w-9 h-9 text-indigo-400 animate-spin" />
-                  <p className="text-sm font-medium text-indigo-300">
-                    Extracting text from PDF with PyPDF...
-                  </p>
-                </div>
-              ) : (
-                <div className="flex flex-col items-center gap-3 py-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shadow-md">
-                    <UploadCloud className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-base font-semibold text-white">
-                      Upload your study document (PDF)
-                    </p>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Drag & drop your file here or click to browse (Max 50MB)
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="rounded-2xl glass-panel p-5 border border-indigo-500/30 bg-gradient-to-r from-slate-900/80 to-indigo-950/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shrink-0 shadow-lg shadow-indigo-500/20">
-                  <FileText className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-white tracking-tight truncate max-w-xs sm:max-w-sm">
-                      {pdfName}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-medium flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Ready
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400 mt-1">
-                    {wordCount.toLocaleString()} words extracted & grounded for Gemini Q&A
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={handleResetDocument}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white glass-panel hover:bg-white/10 transition-colors flex items-center gap-1.5 shrink-0"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                <span>Change PDF</span>
-              </button>
-            </div>
-          )}
-
-          {uploadError && (
-            <div className="mt-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-              <span>{uploadError}</span>
-            </div>
-          )}
+          <DropZone
+            onUpload={handleFileUpload}
+            isUploading={isUploading}
+            uploadProgress={uploadProgress}
+            uploadError={uploadError}
+            pdfName={pdfName}
+            wordCount={wordCount}
+            onReset={() => {
+              setPdfFile(null);
+              setPdfText('');
+              setPdfName('');
+              setWordCount(0);
+              setUploadError('');
+              setUploadProgress(0);
+            }}
+          />
         </div>
 
         {/* Model Selection Card */}
