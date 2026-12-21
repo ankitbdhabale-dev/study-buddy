@@ -14,13 +14,10 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import DropZone from '../components/DropZone';
 
-const BACKEND_URL = 'http://localhost:8000';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || (import.meta.env.DEV ? 'http://localhost:8000' : '/api');
 
 const AVAILABLE_MODELS = [
-  { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash Lite', tag: 'Fastest & Lightweight' },
-  { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', tag: 'Balanced' },
-  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', tag: 'High Intelligence' },
-  { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash Lite', tag: 'High Speed' },
+  { id: 'document-search', name: 'Document search', tag: 'Relevant passages' },
 ];
 
 export default function Chat() {
@@ -34,7 +31,7 @@ export default function Chat() {
   const [uploadProgress, setUploadProgress] = useState(0);
 
   // Chat state
-  const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash-lite');
+  const [selectedModel, setSelectedModel] = useState('document-search');
   const [messages, setMessages] = useState([]);
   const [inputQuestion, setInputQuestion] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -114,7 +111,7 @@ export default function Chat() {
       console.error('Upload Error:', err);
       setUploadError(
         err.message.includes('Failed to fetch')
-          ? 'Cannot connect to backend server at http://localhost:8000. Is the FastAPI server running?'
+          ? 'Cannot connect to the Study Buddy backend. Please try again later.'
           : err.message
       );
       setPdfText('');
@@ -288,7 +285,7 @@ export default function Chat() {
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <Cpu className="w-4 h-4 text-purple-400" />
-                AI Model Engine
+                Answer mode
               </span>
               <span className="text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">
                 503 Failover Active
@@ -448,7 +445,7 @@ export default function Chat() {
                 !pdfText
                   ? 'Please upload a PDF document above to start chatting...'
                   : isStreaming
-                  ? 'Streaming answer from Gemini...'
+                  ? 'Searching your document...'
                   : 'Ask a question about the uploaded document (e.g. "Explain theorem 2")...'
               }
               className="flex-1 glass-input rounded-2xl px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 disabled:opacity-50 transition-all font-sans"

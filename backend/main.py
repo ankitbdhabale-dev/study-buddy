@@ -6,12 +6,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from backend.services import (
-    AVAILABLE_MODELS,
-    extract_text_from_pdf,
-    get_gemini_client,
-    stream_answer_question,
-)
+if __package__:
+    from backend.services import (
+        AVAILABLE_MODELS,
+        extract_text_from_pdf,
+        get_gemini_client,
+        stream_answer_question,
+    )
+else:
+    from services import (
+        AVAILABLE_MODELS,
+        extract_text_from_pdf,
+        get_gemini_client,
+        stream_answer_question,
+    )
 
 # Initialize FastAPI application
 app = FastAPI(
