@@ -1,5 +1,5 @@
 # Web UI for uploading files and chatting
-streamlit>=1.35.0
+streamlit>=1.36.0
 
 # PDF text extraction
 pypdf>=4.2.0
