@@ -54,6 +54,9 @@ if uploaded_file is not None:
     # Extract text from the PDF with caching
     with st.spinner("Extracting text from PDF..."):
         pdf_text = extract_text_from_pdf(uploaded_file)
+    if (pdf_text != st.session_state.get("pdf_text") or
+            uploaded_file.name != st.session_state.get("pdf_name")):
+        st.session_state["messages"] = []
 
     if not pdf_text:
         st.warning("⚠️ Could not extract text from this PDF. It might be scanned or image-only.")
