@@ -1,10 +1,37 @@
 {
   "services": {
-    "frontend": { "root": "frontend/", "framework": "vite" },
-    "backend": { "root": "backend/", "entrypoint": "vercel_app:app", "framework": "fastapi" }
+    "frontend": {
+      "root": "frontend/",
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/chat",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/about",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "backend": {
+      "root": "backend/",
+      "entrypoint": "vercel_app:app",
+      "framework": "fastapi"
+    }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": { "service": "backend" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
   ]
 }

@@ -244,9 +244,9 @@ export default function Chat() {
 
   const promptSuggestions = [
     'Summarize this document into 4 key takeaways',
-    'What are the core concepts and definitions discussed?',
-    'Create 3 practice quiz questions based on this text',
-    'Explain the most challenging concept in simple terms',
+    'Summarize this document',
+    'Summarize the main points of this document',
+    'Find the key definitions in this document',
   ];
 
   return (
@@ -354,7 +354,7 @@ export default function Chat() {
               </h3>
               <p className="text-sm text-slate-400 max-w-md mb-8">
                 {pdfText
-                  ? 'Your document is indexed and ready. Pick a quick prompt below or type your own question.'
+                  ? 'Your document is ready to search. Pick a quick prompt below or type your own question.'
                   : 'Once uploaded, you can ask for explanations, formula derivations, summaries, and practice questions.'}
               </p>
 
@@ -410,7 +410,7 @@ export default function Chat() {
                     <span>{msg.timestamp}</span>
                     {msg.duration && (
                       <span className="text-indigo-300 font-mono">
-                        ⚡ Streamed in {msg.duration}s
+                        ⚡ Returned in {msg.duration}s
                       </span>
                     )}
                   </div>
@@ -471,7 +471,7 @@ export default function Chat() {
           </form>
 
           <div className="mt-2.5 px-2 flex items-center justify-between text-[11px] text-slate-500">
-            <span>Answers are generated using document text only.</span>
+            <span>Results are excerpts from your document.</span>
             <span>Press Enter to send</span>
           </div>
         </div>

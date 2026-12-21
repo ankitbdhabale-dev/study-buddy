@@ -250,7 +250,7 @@ export default function DropZone({
               <span className="text-indigo-400 font-semibold underline-offset-2 hover:underline">
                 click to browse
               </span>{' '}
-              your files · PDF only · Max 50 MB
+              your files · Text-based PDFs only
             </p>
 
             {/* File type badge row */}

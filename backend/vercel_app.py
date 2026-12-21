@@ -31,9 +31,11 @@ async def upload(file: UploadFile = File(...)):
 def ask(payload: AskRequest):
     if not payload.question.strip() or not payload.text.strip():
         raise HTTPException(status_code=400, detail="A question and document are required.")
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+|\n+", payload.text) if part.strip()]
+    if re.search(r"\b(summarize|summarise|summary|overview|takeaways)\b", payload.question, re.I):
+        return "Opening passages from your document:\n\n" + "\n\n".join(sentences[:4])
     stop = {"what", "which", "when", "where", "why", "how", "the", "and", "are", "was", "does", "that", "this", "for", "with", "from", "about", "tell", "can", "you", "is", "of", "in", "a", "to"}
     terms = set(re.findall(r"\w+", payload.question.lower())) - stop
-    sentences = re.split(r"(?<=[.!?])\s+|\n+", payload.text)
     ranked = []
     for index, sentence in enumerate(sentences):
         words = set(re.findall(r"\w+", sentence.lower()))
