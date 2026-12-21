@@ -67,6 +67,11 @@ export default function Chat() {
     setIsUploading(true);
     setUploadProgress(0);
     setPdfFile(file);
+    setPdfText('');
+    setPdfName('');
+    setWordCount(0);
+    setMessages([]);
+    setStreamError('');
 
     // Fake progress ticker – increments quickly then slows near 90% to feel natural
     let prog = 0;
@@ -265,6 +270,8 @@ export default function Chat() {
             pdfName={pdfName}
             wordCount={wordCount}
             onReset={() => {
+              setMessages([]);
+              setStreamError('');
               setPdfFile(null);
               setPdfText('');
               setPdfName('');
