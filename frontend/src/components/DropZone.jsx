@@ -97,7 +97,7 @@ export default function DropZone({
                   </span>
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
-                  {wordCount.toLocaleString()} words extracted &amp; indexed for Gemini Q&amp;A
+                  {wordCount.toLocaleString()} words extracted for document search
                 </p>
               </div>
             </div>

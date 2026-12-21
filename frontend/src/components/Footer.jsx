@@ -18,12 +18,11 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
-              An intelligent academic reading assistant powered by FastAPI, PyPDF, and Google Gemini models.
-              Chat conversationally with textbooks, lecture slides, and research papers.
+              A PDF study workspace for finding relevant passages in lecture notes, textbooks, and research papers.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>FastAPI Backend connected on :8000</span>
+              <span>PDF study workspace</span>
             </div>
           </div>
 
@@ -45,7 +44,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/about" className="hover:text-indigo-400 transition-colors">
-                  Architecture & Models
+                  Project overview
                 </Link>
               </li>
             </ul>
@@ -59,11 +58,11 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li className="flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                <span>Google Gemini AI</span>
+                <span>Document search</span>
               </li>
               <li className="flex items-center gap-2">
                 <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-                <span>FastAPI + Uvicorn</span>
+                <span>FastAPI</span>
               </li>
               <li className="flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-sky-400" />

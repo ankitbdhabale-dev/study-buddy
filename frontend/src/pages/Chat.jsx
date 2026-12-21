@@ -288,7 +288,7 @@ export default function Chat() {
                 Answer mode
               </span>
               <span className="text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">
-                503 Failover Active
+                Text search
               </span>
             </div>
 
@@ -306,8 +306,8 @@ export default function Chat() {
           </div>
 
           <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-            <span>Fallback Model:</span>
-            <span className="text-indigo-300 font-mono">gemini-3.8-flash</span>
+            <span>Matching method:</span>
+            <span className="text-indigo-300 font-mono">Keyword overlap</span>
           </div>
         </div>
       </div>
@@ -459,7 +459,7 @@ export default function Chat() {
               {isStreaming ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-white" />
-                  <span className="hidden sm:inline">Streaming...</span>
+                  <span className="hidden sm:inline">Searching...</span>
                 </>
               ) : (
                 <>
